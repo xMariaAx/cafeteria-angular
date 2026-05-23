@@ -1,0 +1,36 @@
+<nav class="navbar">
+  <div class="navbar-contenedor">
+
+    <a routerLink="/inicio" class="logo">
+      <span class="logo-icono">◆</span>
+      <span class="logo-texto">La Esquina</span>
+    </a>
+
+    <ul class="enlaces">
+      <li>
+        <a routerLink="/inicio"
+           routerLinkActive="activo"
+           [routerLinkActiveOptions]="{exact: true}">
+          Inicio
+        </a>
+      </li>
+      <li>
+        <a routerLink="/servicios" routerLinkActive="activo">
+          Servicios
+        </a>
+      </li>
+      <li>
+        <a routerLink="/contacto" routerLinkActive="activo">
+          Contacto
+        </a>
+      </li>
+    </ul>
+
+    <button class="boton-tema"
+            (click)="cambiarTema()"
+            [attr.aria-label]="themeService.esModoClaro() ? 'Activar modo oscuro' : 'Activar modo claro'">
+      {{ themeService.esModoClaro() ? '🌙' : '☀️' }}
+    </button>
+
+  </div>
+</nav>

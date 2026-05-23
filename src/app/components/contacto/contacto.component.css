@@ -1,0 +1,232 @@
+.cabecera-contacto {
+  text-align: center;
+  padding: 60px 20px 40px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.etiqueta {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-primario);
+  margin-bottom: 16px;
+  padding: 4px 12px;
+  background: var(--color-primario-tenue);
+  border-radius: 50px;
+}
+
+.cabecera-contacto h1 {
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+.cabecera-contacto p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-texto-suave);
+}
+
+app-reservas {
+  display: block;
+  max-width: 1000px;
+  margin: 0 auto 40px;
+}
+
+/* === GRID 2 COLUMNAS === */
+.grid-contacto {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .grid-contacto {
+    grid-template-columns: 1fr;
+  }
+  .cabecera-contacto {
+    padding: 40px 20px 30px;
+  }
+}
+
+/* === INFO LATERAL === */
+.info-contacto {
+  background: var(--color-fondo-elevado);
+  border: 1px solid var(--color-borde);
+  padding: 32px;
+  border-radius: 16px;
+  height: fit-content;
+}
+
+.info-contacto h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-borde);
+  color: var(--color-texto);
+  letter-spacing: -0.01em;
+}
+
+.info-bloque {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 22px;
+  align-items: flex-start;
+}
+
+.info-icono {
+  font-size: 18px;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  background: var(--color-primario-tenue);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-bloque h3 {
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-texto-tenue);
+}
+
+.info-bloque p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-texto);
+}
+
+.redes-sociales {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-borde);
+}
+
+.redes-sociales a {
+  width: 36px;
+  height: 36px;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.15s;
+}
+
+.redes-sociales a:hover {
+  background: var(--color-primario);
+  border-color: var(--color-primario);
+  transform: translateY(-2px);
+}
+
+/* === FORMULARIO === */
+.alerta-exito {
+  background: rgba(74, 222, 128, 0.1);
+  color: var(--color-exito);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.formulario {
+  background: var(--color-fondo-elevado);
+  border: 1px solid var(--color-borde);
+  padding: 32px;
+  border-radius: 16px;
+}
+
+.formulario h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-borde);
+  color: var(--color-texto);
+  letter-spacing: -0.01em;
+}
+
+.campo {
+  margin-bottom: 18px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: var(--color-texto-suave);
+  font-size: 13px;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  transition: border-color 0.15s;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: var(--color-texto-tenue);
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--color-primario);
+}
+
+.campo input.invalido,
+.campo textarea.invalido {
+  border-color: var(--color-error);
+}
+
+.campo input.valido,
+.campo textarea.valido {
+  border-color: var(--color-exito);
+}
+
+.error {
+  display: block;
+  color: var(--color-error);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.ok {
+  display: block;
+  color: var(--color-exito);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.boton-grande {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+}

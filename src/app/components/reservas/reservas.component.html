@@ -1,0 +1,110 @@
+<section class="reservas">
+
+  <div class="cabecera-reservas">
+    <h2 class="titulo-reservas">🍽️ Reserva tu mesa</h2>
+    <p class="descripcion">
+      Asegúrate tu sitio. Confirmamos tu reserva por SMS en menos de 1 hora.
+    </p>
+  </div>
+
+  <!-- Confirmación de reserva -->
+  <div *ngIf="reservaConfirmada" class="alerta-confirmada">
+    ✓ <strong>¡Reserva recibida!</strong> Te enviaremos un SMS confirmando tu mesa.
+  </div>
+
+  <form [formGroup]="formularioReserva"
+        (ngSubmit)="onSubmit()"
+        class="formulario-reserva"
+        novalidate>
+
+    <div class="fila">
+      <div class="campo">
+        <label for="r-nombre">Nombre *</label>
+        <input id="r-nombre"
+               type="text"
+               formControlName="nombre"
+               [class.invalido]="tieneError('nombre', 'required') || tieneError('nombre', 'minlength')"
+               placeholder="¿A nombre de quién?">
+        <small class="error" *ngIf="tieneError('nombre', 'required')">
+          Necesitamos tu nombre.
+        </small>
+        <small class="error" *ngIf="tieneError('nombre', 'minlength')">
+          Mínimo 2 caracteres.
+        </small>
+      </div>
+
+      <div class="campo">
+        <label for="r-telefono">Teléfono *</label>
+        <input id="r-telefono"
+               type="tel"
+               formControlName="telefono"
+               [class.invalido]="tieneError('telefono', 'required') || tieneError('telefono', 'pattern')"
+               placeholder="666 12 34 56">
+        <small class="error" *ngIf="tieneError('telefono', 'required')">
+          Necesitamos un teléfono.
+        </small>
+        <small class="error" *ngIf="tieneError('telefono', 'pattern')">
+          Formato no válido (móvil español).
+        </small>
+      </div>
+    </div>
+
+    <div class="fila">
+      <div class="campo">
+        <label for="r-fecha">Fecha *</label>
+        <input id="r-fecha"
+               type="date"
+               formControlName="fecha"
+               [min]="fechaMinima"
+               [class.invalido]="tieneError('fecha', 'required') || tieneError('fecha', 'fechaPasada')">
+        <small class="error" *ngIf="tieneError('fecha', 'required')">
+          Elige una fecha.
+        </small>
+        <small class="error" *ngIf="tieneError('fecha', 'fechaPasada')">
+          La fecha no puede ser anterior a hoy.
+        </small>
+      </div>
+
+      <div class="campo">
+        <label for="r-hora">Hora *</label>
+        <select id="r-hora"
+                formControlName="hora"
+                [class.invalido]="tieneError('hora', 'required')">
+          <option value="">Selecciona una hora</option>
+          <option *ngFor="let h of horasDisponibles" [value]="h">{{ h }}</option>
+        </select>
+        <small class="error" *ngIf="tieneError('hora', 'required')">
+          Elige una hora.
+        </small>
+      </div>
+
+      <div class="campo">
+        <label for="r-comensales">Comensales *</label>
+        <input id="r-comensales"
+               type="number"
+               formControlName="comensales"
+               min="1"
+               max="12"
+               [class.invalido]="tieneError('comensales', 'min') || tieneError('comensales', 'max')">
+        <small class="error" *ngIf="tieneError('comensales', 'min') || tieneError('comensales', 'max')">
+          Entre 1 y 12 personas.
+        </small>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="r-observaciones">Observaciones (opcional)</label>
+      <textarea id="r-observaciones"
+                formControlName="observaciones"
+                rows="2"
+                placeholder="Alergias, ocasión especial, etc."></textarea>
+    </div>
+
+    <button type="submit"
+            class="boton boton-grande"
+            [disabled]="!formularioReserva.valid">
+      Confirmar reserva
+    </button>
+  </form>
+
+</section>

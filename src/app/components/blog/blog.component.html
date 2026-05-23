@@ -1,0 +1,89 @@
+<section class="blog">
+
+  <h2 class="titulo-blog">📰 Blog y novedades</h2>
+  <p class="descripcion">
+    Comparte una novedad con tus clientes. Rellena el formulario y aparecerá
+    como una nueva tarjeta abajo.
+  </p>
+
+  <!-- Formulario para crear nuevos posts.
+       Usa (ngSubmit) para manejar el envío sin recargar la página. -->
+  <form class="formulario-post"
+        (ngSubmit)="enviarFormulario()"
+        #formularioPost="ngForm">
+
+    <div class="campo">
+      <label for="titulo">Título de la publicación</label>
+      <input id="titulo"
+             type="text"
+             name="titulo"
+             [(ngModel)]="nuevoTitulo"
+             placeholder="Ej: Nueva variedad de café"
+             required
+             minlength="3"
+             maxlength="80">
+    </div>
+
+    <div class="campo">
+      <label for="descripcion">Descripción</label>
+      <textarea id="descripcion"
+                name="descripcion"
+                [(ngModel)]="nuevaDescripcion"
+                placeholder="Cuenta brevemente la novedad..."
+                rows="3"
+                required
+                minlength="10"
+                maxlength="300">
+      </textarea>
+    </div>
+
+    <button type="submit"
+            class="boton"
+            [disabled]="!formularioPost.form.valid">
+      Publicar
+    </button>
+
+    <!-- Mensaje de éxito al añadir un post -->
+    <p *ngIf="mensajeExito" class="mensaje-exito">
+      ✓ {{ mensajeExito }}
+    </p>
+  </form>
+
+  <!-- Lista de posts existentes.
+       Se renderizan dinámicamente con *ngFor.
+       Los destacados llevan la clase "destacado" para resaltarlos. -->
+  <div class="lista-posts">
+    <article *ngFor="let post of posts"
+             class="tarjeta-post"
+             [class.destacado]="post.destacado">
+
+      <header class="tarjeta-post-cabecera">
+        <h3>
+          <span *ngIf="post.destacado" title="Destacado">⭐</span>
+          {{ post.titulo }}
+        </h3>
+        <small class="fecha">{{ post.fecha | date:'dd/MM/yyyy' }}</small>
+      </header>
+
+      <p class="tarjeta-post-cuerpo">{{ post.descripcion }}</p>
+
+      <footer class="tarjeta-post-acciones">
+        <button (click)="destacarPost(post)"
+                class="boton-accion"
+                [class.activo]="post.destacado">
+          {{ post.destacado ? 'Quitar destacado' : 'Destacar' }}
+        </button>
+        <button (click)="eliminarPost(post)"
+                class="boton-accion boton-eliminar">
+          Eliminar
+        </button>
+      </footer>
+    </article>
+
+    <!-- Mensaje si no hay posts -->
+    <p *ngIf="posts.length === 0" class="sin-posts">
+      No hay publicaciones todavía. ¡Crea la primera con el formulario!
+    </p>
+  </div>
+
+</section>

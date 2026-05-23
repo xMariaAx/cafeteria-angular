@@ -1,0 +1,57 @@
+<section class="galeria">
+
+  <h2 class="titulo-galeria">📸 Galería</h2>
+  <p class="descripcion">
+    Pincha en cualquier miniatura para verla. Haz clic en la imagen
+    grande para verla a pantalla completa.
+  </p>
+
+  <!-- Imagen principal con flechas de navegación -->
+  <div class="imagen-principal-contenedor">
+
+    <button class="flecha flecha-izq"
+            (click)="imagenAnterior()"
+            aria-label="Imagen anterior">
+      ‹
+    </button>
+
+    <img *ngIf="imagenSeleccionada"
+         [@fundido]="imagenSeleccionada.id"
+         [src]="imagenSeleccionada.url"
+         [alt]="imagenSeleccionada.alt"
+         class="imagen-principal"
+         (click)="abrirLightbox()"
+         title="Clic para ampliar">
+
+    <button class="flecha flecha-der"
+            (click)="siguienteImagen()"
+            aria-label="Imagen siguiente">
+      ›
+    </button>
+
+    <span class="indicador-zoom">🔍 Ampliar</span>
+  </div>
+
+  <p class="titulo-imagen">{{ imagenSeleccionada.titulo }}</p>
+
+  <!-- Miniaturas -->
+  <div class="miniaturas">
+    <div *ngFor="let imagen of imagenes"
+         class="miniatura"
+         [ngClass]="{'activa': esActiva(imagen)}"
+         (click)="seleccionarImagen(imagen)">
+      <img [src]="imagen.url"
+           [alt]="imagen.alt">
+    </div>
+  </div>
+
+</section>
+
+<!-- Lightbox que aparece al pulsar la imagen grande -->
+<app-lightbox
+  [abierto]="lightboxAbierto"
+  [imagenUrl]="imagenSeleccionada.url"
+  [imagenAlt]="imagenSeleccionada.alt"
+  [titulo]="imagenSeleccionada.titulo"
+  (cerrar)="cerrarLightbox()">
+</app-lightbox>

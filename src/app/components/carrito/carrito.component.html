@@ -1,0 +1,61 @@
+<!-- Botón flotante: solo se muestra si hay algo en el carrito -->
+<button *ngIf="carritoService.numeroProductos() > 0"
+        class="boton-flotante"
+        (click)="alternarPanel()"
+        aria-label="Abrir carrito">
+  🛒
+  <span class="badge">{{ carritoService.numeroProductos() }}</span>
+</button>
+
+<!-- Panel del carrito -->
+<div *ngIf="abierto()" class="panel-overlay" (click)="cerrarPanel()">
+  <aside class="panel-carrito" (click)="$event.stopPropagation()">
+
+    <header class="panel-cabecera">
+      <h2>🛒 Tu pedido</h2>
+      <button class="cerrar" (click)="cerrarPanel()" aria-label="Cerrar">✕</button>
+    </header>
+
+    <!-- Mensaje de confirmación -->
+    <div *ngIf="mensajePedido()" class="mensaje-pedido">
+      ✓ {{ mensajePedido() }}
+    </div>
+
+    <!-- Lista de líneas del carrito -->
+    <div class="lineas">
+      <article *ngFor="let linea of carritoService.carrito()" class="linea">
+        <div class="linea-info">
+          <h4>{{ linea.nombre }}</h4>
+          <p class="linea-precio">{{ linea.precio | currency:'EUR':'symbol':'1.2-2' }} × {{ linea.cantidad }}</p>
+        </div>
+        <div class="linea-controles">
+          <button (click)="carritoService.quitar(linea.id)" class="btn-cantidad" aria-label="Quitar uno">−</button>
+          <span class="cantidad">{{ linea.cantidad }}</span>
+          <button (click)="carritoService.agregar(linea.id, linea.nombre, linea.precio)" class="btn-cantidad" aria-label="Añadir uno">+</button>
+        </div>
+        <strong class="linea-subtotal">
+          {{ (linea.precio * linea.cantidad) | currency:'EUR':'symbol':'1.2-2' }}
+        </strong>
+      </article>
+
+      <p *ngIf="carritoService.carrito().length === 0" class="vacio">
+        Tu pedido está vacío.
+      </p>
+    </div>
+
+    <!-- Pie con total y botón confirmar -->
+    <footer class="panel-pie" *ngIf="carritoService.carrito().length > 0">
+      <div class="total">
+        <span>Total:</span>
+        <strong>{{ carritoService.total() | currency:'EUR':'symbol':'1.2-2' }}</strong>
+      </div>
+      <button class="boton boton-grande" (click)="confirmarPedido()">
+        Confirmar pedido
+      </button>
+      <button class="boton-vaciar" (click)="carritoService.vaciar()">
+        Vaciar carrito
+      </button>
+    </footer>
+
+  </aside>
+</div>

@@ -1,0 +1,43 @@
+.cabecera-servicios {
+  text-align: center;
+  padding: 80px 20px 60px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.seccion-etiqueta {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-primario);
+  margin-bottom: 16px;
+  padding: 4px 12px;
+  background: var(--color-primario-tenue);
+  border-radius: 50px;
+}
+
+.cabecera-servicios h1 {
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+.cabecera-servicios p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-texto-suave);
+}
+
+app-carta, app-galeria, app-blog {
+  display: block;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 600px) {
+  .cabecera-servicios {
+    padding: 40px 20px 30px;
+  }
+}

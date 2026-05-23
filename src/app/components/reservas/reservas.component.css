@@ -1,0 +1,96 @@
+.reservas {
+  background: var(--color-fondo-elevado);
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid var(--color-borde);
+}
+
+.cabecera-reservas {
+  margin-bottom: 28px;
+}
+
+.titulo-reservas {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.descripcion {
+  color: var(--color-texto-suave);
+  font-size: 14px;
+}
+
+.alerta-confirmada {
+  background: rgba(74, 222, 128, 0.1);
+  color: var(--color-exito);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  font-weight: 500;
+  font-size: 14px;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.campo {
+  margin-bottom: 16px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--color-texto-suave);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  transition: border-color 0.15s;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--color-primario);
+}
+
+.campo input.invalido,
+.campo select.invalido {
+  border-color: var(--color-error);
+}
+
+.error {
+  display: block;
+  color: var(--color-error);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.boton-grande {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+}

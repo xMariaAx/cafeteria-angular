@@ -1,0 +1,21 @@
+<div *ngIf="abierto"
+     class="lightbox-overlay"
+     (click)="cerrarLightbox()">
+
+  <button class="boton-cerrar"
+          (click)="cerrarLightbox()"
+          aria-label="Cerrar imagen">
+    ✕
+  </button>
+
+  <figure class="lightbox-contenido" (click)="$event.stopPropagation()">
+    <img [src]="imagenUrl"
+         [alt]="imagenAlt"
+         class="lightbox-imagen">
+    <figcaption *ngIf="titulo" class="lightbox-titulo">
+      {{ titulo }}
+    </figcaption>
+  </figure>
+
+  <p class="lightbox-ayuda">Pulsa ESC o haz clic fuera para cerrar</p>
+</div>

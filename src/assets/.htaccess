@@ -1,0 +1,14 @@
+# Configuración Apache para que las rutas de Angular funcionen
+# en hosting con FTP (InfinityFree).
+# Sin esto, al recargar la página en /servicios saldría error 404.
+
+RewriteEngine On
+RewriteBase /
+
+# Si el archivo o carpeta solicitada existe, sírvelo tal cual
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Si no existe, redirige todo a index.html (Angular se encarga del resto)
+RewriteRule ^ /index.html [L]

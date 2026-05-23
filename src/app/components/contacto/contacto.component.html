@@ -1,0 +1,141 @@
+<div class="contenedor">
+
+  <header class="cabecera-contacto">
+    <span class="etiqueta">Estamos aquí</span>
+    <h1>Contacta con nosotros</h1>
+    <p>Reserva una mesa, pregúntanos por nuestros eventos o pide nuestro servicio de catering.</p>
+  </header>
+
+  <!-- Sistema de reservas (formulario complejo) -->
+  <app-reservas></app-reservas>
+
+  <div class="grid-contacto">
+
+    <aside class="info-contacto">
+      <h2>Información</h2>
+
+      <div class="info-bloque">
+        <div class="info-icono">📍</div>
+        <div>
+          <h3>Dirección</h3>
+          <p>Calle Mayor, 42<br>28013 Madrid</p>
+        </div>
+      </div>
+
+      <div class="info-bloque">
+        <div class="info-icono">🕐</div>
+        <div>
+          <h3>Horario</h3>
+          <p>Lun - Vie: 8:00 - 21:00<br>Sáb - Dom: 9:00 - 22:00</p>
+        </div>
+      </div>
+
+      <div class="info-bloque">
+        <div class="info-icono">📞</div>
+        <div>
+          <h3>Teléfono</h3>
+          <p>91 123 45 67</p>
+        </div>
+      </div>
+
+      <div class="info-bloque">
+        <div class="info-icono">✉️</div>
+        <div>
+          <h3>Email</h3>
+          <p>hola&#64;laesquina.es</p>
+        </div>
+      </div>
+
+      <div class="redes-sociales">
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="Facebook">📘</a>
+        <a href="#" aria-label="Twitter">🐦</a>
+      </div>
+    </aside>
+
+    <div class="contenedor-formulario">
+
+      <div *ngIf="enviado" class="alerta-exito">
+        ✓ ¡Mensaje enviado! Te contestaremos lo antes posible.
+      </div>
+
+      <form [formGroup]="formularioContacto"
+            (ngSubmit)="onSubmit()"
+            class="formulario"
+            novalidate>
+
+        <h2>Envíanos un mensaje</h2>
+
+        <div class="campo">
+          <label for="nombre">Nombre *</label>
+          <input id="nombre"
+                 type="text"
+                 formControlName="nombre"
+                 (blur)="onBlur('nombre')"
+                 [class.invalido]="tieneError('nombre', 'required') || tieneError('nombre', 'minlength')"
+                 [class.valido]="nombre.valid && nombre.touched"
+                 placeholder="¿Cómo te llamas?">
+
+          <small class="error" *ngIf="tieneError('nombre', 'required')">
+            El nombre es obligatorio.
+          </small>
+          <small class="error" *ngIf="tieneError('nombre', 'minlength')">
+            El nombre debe tener al menos 2 caracteres.
+          </small>
+          <small class="ok" *ngIf="nombre.valid && nombre.touched">
+            ✓ Perfecto
+          </small>
+        </div>
+
+        <div class="campo">
+          <label for="email">Email *</label>
+          <input id="email"
+                 type="email"
+                 formControlName="email"
+                 (blur)="onBlur('email')"
+                 [class.invalido]="tieneError('email', 'required') || tieneError('email', 'email')"
+                 [class.valido]="email.valid && email.touched"
+                 placeholder="tu@email.com">
+
+          <small class="error" *ngIf="tieneError('email', 'required')">
+            El email es obligatorio.
+          </small>
+          <small class="error" *ngIf="tieneError('email', 'email')">
+            El formato del email no es válido.
+          </small>
+          <small class="ok" *ngIf="email.valid && email.touched">
+            ✓ Email válido
+          </small>
+        </div>
+
+        <div class="campo">
+          <label for="mensaje">Mensaje *</label>
+          <textarea id="mensaje"
+                    formControlName="mensaje"
+                    (blur)="onBlur('mensaje')"
+                    [class.invalido]="tieneError('mensaje', 'required') || tieneError('mensaje', 'minlength')"
+                    [class.valido]="mensaje.valid && mensaje.touched"
+                    rows="5"
+                    placeholder="Cuéntanos en qué podemos ayudarte..."></textarea>
+
+          <small class="error" *ngIf="tieneError('mensaje', 'required')">
+            El mensaje es obligatorio.
+          </small>
+          <small class="error" *ngIf="tieneError('mensaje', 'minlength')">
+            El mensaje debe tener al menos 10 caracteres.
+          </small>
+          <small class="ok" *ngIf="mensaje.valid && mensaje.touched">
+            ✓ Mensaje correcto
+          </small>
+        </div>
+
+        <button type="submit"
+                class="boton boton-grande"
+                [disabled]="!formularioContacto.valid">
+          Enviar mensaje
+        </button>
+      </form>
+    </div>
+
+  </div>
+</div>

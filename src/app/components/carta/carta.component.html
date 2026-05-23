@@ -1,0 +1,172 @@
+<section class="carta">
+
+  <header class="carta-cabecera">
+    <span class="seccion-etiqueta">Productos</span>
+    <h2 class="carta-titulo">Nuestra carta</h2>
+    <p class="carta-desc">
+      24 productos elaborados cada día. Pincha en cualquiera para ver
+      sus ingredientes, alérgenos y composición nutricional.
+    </p>
+  </header>
+
+  <!-- Buscador y filtros -->
+  <div class="controles">
+    <div class="buscador">
+      <span class="buscador-icono">🔍</span>
+      <input type="text"
+             [(ngModel)]="busqueda"
+             placeholder="Buscar productos..."
+             class="buscador-input">
+      <button *ngIf="busqueda"
+              class="buscador-limpiar"
+              (click)="busqueda = ''"
+              aria-label="Limpiar búsqueda">✕</button>
+    </div>
+
+    <div class="filtros">
+      <button class="filtro"
+              [class.activo]="categoriaActiva === 'todos'"
+              (click)="filtrarPorCategoria('todos')">
+        Todo
+      </button>
+      <button class="filtro"
+              [class.activo]="categoriaActiva === 'cafe'"
+              (click)="filtrarPorCategoria('cafe')">
+        Café
+      </button>
+      <button class="filtro"
+              [class.activo]="categoriaActiva === 'desayuno'"
+              (click)="filtrarPorCategoria('desayuno')">
+        Desayuno
+      </button>
+      <button class="filtro"
+              [class.activo]="categoriaActiva === 'dulce'"
+              (click)="filtrarPorCategoria('dulce')">
+        Dulce
+      </button>
+      <button class="filtro"
+              [class.activo]="categoriaActiva === 'salado'"
+              (click)="filtrarPorCategoria('salado')">
+        Salado
+      </button>
+      <button class="filtro"
+              [class.activo]="categoriaActiva === 'bebida'"
+              (click)="filtrarPorCategoria('bebida')">
+        Bebidas
+      </button>
+
+      <label class="toggle-vegano">
+        <input type="checkbox"
+               [checked]="soloVeganos"
+               (change)="alternarVeganos()">
+        <span>Solo veganos</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Grid de productos -->
+  <div class="grid-productos">
+    <article *ngFor="let producto of productosFiltrados"
+             class="producto"
+             [class.destacado]="producto.destacado"
+             (click)="verDetalle(producto)">
+
+      <div class="producto-cabecera">
+        <h3>{{ producto.nombre }}</h3>
+        <span class="precio">{{ producto.precio | currency:'EUR':'symbol':'1.2-2' }}</span>
+      </div>
+
+      <p class="producto-descripcion">{{ producto.descripcion }}</p>
+
+      <div class="producto-pie">
+        <div class="badges">
+          <span *ngIf="producto.destacado" class="badge badge-destacado">Recomendado</span>
+          <span *ngIf="producto.vegano" class="badge badge-vegano">Vegano</span>
+        </div>
+
+        <button class="boton-agregar"
+                (click)="agregarAlCarrito(producto, $event)"
+                [class.tiene-cantidad]="cantidadEnCarrito(producto.id) > 0">
+          <span *ngIf="cantidadEnCarrito(producto.id) === 0">+ Añadir</span>
+          <span *ngIf="cantidadEnCarrito(producto.id) > 0">
+            ✓ {{ cantidadEnCarrito(producto.id) }}
+          </span>
+        </button>
+      </div>
+    </article>
+
+    <p *ngIf="productosFiltrados.length === 0" class="sin-resultados">
+      No hay productos que coincidan con tu búsqueda.
+    </p>
+  </div>
+
+  <p class="contador">
+    Mostrando <strong>{{ productosFiltrados.length }}</strong>
+    de {{ productos.length }} productos
+  </p>
+
+</section>
+
+<!-- MODAL DE DETALLE -->
+<div *ngIf="productoSeleccionado() as p"
+     class="modal-overlay"
+     (click)="cerrarDetalle()">
+
+  <article class="modal" (click)="$event.stopPropagation()">
+
+    <button class="modal-cerrar"
+            (click)="cerrarDetalle()"
+            aria-label="Cerrar">✕</button>
+
+    <div class="modal-cabecera">
+      <div class="modal-categoria">{{ p.categoria }}</div>
+      <h2 class="modal-titulo">{{ p.nombre }}</h2>
+      <p class="modal-descripcion">{{ p.descripcion }}</p>
+
+      <div class="modal-meta">
+        <div class="meta-item">
+          <span class="meta-label">Precio</span>
+          <span class="meta-valor">{{ p.precio | currency:'EUR':'symbol':'1.2-2' }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Calorías</span>
+          <span class="meta-valor">{{ p.calorias }} kcal</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Tipo</span>
+          <span class="meta-valor">{{ p.vegano ? '🌱 Vegano' : 'Tradicional' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-cuerpo">
+      <section class="modal-seccion">
+        <h3>Ingredientes</h3>
+        <ul class="lista-ingredientes">
+          <li *ngFor="let ing of p.ingredientes">{{ ing }}</li>
+        </ul>
+      </section>
+
+      <section class="modal-seccion" *ngIf="p.alergenos.length > 0">
+        <h3>Alérgenos</h3>
+        <div class="lista-alergenos">
+          <span *ngFor="let alg of p.alergenos" class="alergeno">⚠ {{ alg }}</span>
+        </div>
+      </section>
+
+      <section class="modal-seccion" *ngIf="p.alergenos.length === 0">
+        <h3>Alérgenos</h3>
+        <p class="sin-alergenos">✓ Sin alérgenos declarados</p>
+      </section>
+    </div>
+
+    <footer class="modal-pie">
+      <button class="boton boton-grande boton-agregar-modal"
+              (click)="agregarAlCarrito(p, $event)">
+        <span *ngIf="cantidadEnCarrito(p.id) === 0">Añadir al pedido · {{ p.precio | currency:'EUR':'symbol':'1.2-2' }}</span>
+        <span *ngIf="cantidadEnCarrito(p.id) > 0">Añadir otro · {{ cantidadEnCarrito(p.id) }} en el carrito</span>
+      </button>
+    </footer>
+
+  </article>
+</div>
